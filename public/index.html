@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#140c09">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#070504">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>KNOCKOUT</title>
   <meta name="description" content="A 45-second browser boxing bout. Find an opponent or spar immediately.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -17,29 +20,33 @@
     <canvas id="view" aria-hidden="true"></canvas>
 
     <section id="menu">
-      <p class="eyebrow">One round · no judges until the clock dies</p>
-      <h1>KNOCKOUT</h1>
-      <p class="lede">Forty-five seconds. Two fighters. Make them count.</p>
-
-      <label for="name">Corner name</label>
-      <input id="name" maxlength="14" autocomplete="nickname" spellcheck="false" placeholder="ROOKIE">
-
-      <div class="actions">
-        <button id="find" class="primary" type="button">Find a fight</button>
-        <button id="spar" class="ghost" type="button">Quick spar</button>
+      <div class="poster">
+        <p class="eyebrow">One round · no judges until the clock dies</p>
+        <h1>KNOCKOUT</h1>
+        <p class="lede">Forty-five seconds. Two fighters. Make them count.</p>
       </div>
-      <button id="cancel" class="text" type="button" hidden>Cancel</button>
-      <p id="status" role="status"></p>
-      <p id="record"></p>
 
-      <dl class="keys">
-        <div><dt>Move</dt><dd>A D</dd></div>
-        <div><dt>Jab</dt><dd>J</dd></div>
-        <div><dt>Cross</dt><dd>K</dd></div>
-        <div><dt>Slip</dt><dd>W</dd></div>
-        <div><dt>Block</dt><dd>Space</dd></div>
-      </dl>
-      <p class="hint">The jab is fast. The cross is the one they feel. Block as the punch leaves, and it hits nothing.</p>
+      <div class="dock">
+        <p id="record"></p>
+        <label for="name">Corner name</label>
+        <input id="name" maxlength="14" autocomplete="nickname" spellcheck="false" enterkeyhint="go" placeholder="ROOKIE">
+
+        <div class="actions">
+          <button id="find" class="primary" type="button">Find a fight</button>
+          <button id="spar" class="ghost" type="button">Quick spar</button>
+        </div>
+        <button id="cancel" class="text" type="button" hidden>Cancel</button>
+        <p id="status" role="status"></p>
+
+        <dl class="keys">
+          <div><dt>Move</dt><dd>A D</dd></div>
+          <div><dt>Jab</dt><dd>J</dd></div>
+          <div><dt>Cross</dt><dd>K</dd></div>
+          <div><dt>Slip</dt><dd>W</dd></div>
+          <div><dt>Block</dt><dd>Space</dd></div>
+        </dl>
+        <p class="hint">The jab is fast. The cross is the one they feel. Block as the punch leaves, and it hits nothing.</p>
+      </div>
     </section>
 
     <header id="hud" hidden>
@@ -51,6 +58,7 @@
       <div class="mid">
         <div id="clock">0:45</div>
         <div id="round-tag">BOUT</div>
+        <div id="combo" hidden>2 HIT</div>
         <div id="ping"></div>
       </div>
       <div class="side theirs">
@@ -67,21 +75,22 @@
         <p id="result-kicker" class="eyebrow">Decision</p>
         <h2 id="result-title">YOU WIN</h2>
         <p id="result-copy"></p>
+        <p id="result-heat" hidden></p>
         <p id="result-stats"></p>
         <div class="actions">
-          <button id="rematch" class="primary" type="button">Rematch</button>
+          <button id="rematch" class="primary" type="button">Run it back</button>
           <button id="corner" class="ghost" type="button">Back to the gym</button>
         </div>
       </div>
     </section>
 
     <div id="pad" hidden>
-      <div id="stick" aria-label="Move"></div>
+      <div id="stick" aria-label="Move"><i id="nub"></i></div>
       <div class="pad-actions">
-        <button type="button" data-act="dodge">Slip</button>
-        <button type="button" data-act="block">Block</button>
-        <button type="button" data-act="jab">Jab</button>
-        <button type="button" data-act="cross">Cross</button>
+        <button type="button" class="util" data-act="dodge">Slip</button>
+        <button type="button" class="util" data-act="block" aria-pressed="false">Block</button>
+        <button type="button" class="punch jab" data-act="jab">Jab</button>
+        <button type="button" class="punch cross" data-act="cross">Cross</button>
       </div>
     </div>
   </div>
